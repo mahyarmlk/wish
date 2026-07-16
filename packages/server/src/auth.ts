@@ -51,6 +51,7 @@ export function getAuthInstance(app: AnyAppDef, env: AuthEnv, origin: string): A
   const auth = betterAuth({
     secret: env.BETTER_AUTH_SECRET,
     baseURL,
+    trustedOrigins: [baseURL],
     database: drizzleAdapter(db, { provider: "sqlite" }),
     emailAndPassword: { enabled: app.auth?.emailAndPassword !== false },
     plugins: [

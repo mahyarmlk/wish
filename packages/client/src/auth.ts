@@ -41,7 +41,10 @@ export class AuthApi {
 
   async signOut(): Promise<void> {
     try {
-      await this.transport.call("POST", "/api/auth/sign-out", {});
+      // Better Auth returns its own JSON shape, not the Flarebase envelope.
+      await this.transport.raw("POST", "/api/auth/sign-out", "{}", {
+        "content-type": "application/json",
+      });
     } finally {
       this.transport.setToken(null);
     }

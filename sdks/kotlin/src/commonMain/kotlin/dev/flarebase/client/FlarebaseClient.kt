@@ -122,6 +122,8 @@ public class Transport internal constructor(
         }
 
     internal fun HttpRequestBuilder.applyAuth() {
+        // Better Auth CSRF requires Origin on auth POSTs; native clients must set it.
+        header(HttpHeaders.Origin, baseUrl)
         token?.let { header(HttpHeaders.Authorization, "Bearer $it") }
     }
 

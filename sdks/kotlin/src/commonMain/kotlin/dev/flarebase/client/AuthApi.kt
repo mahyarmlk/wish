@@ -55,7 +55,8 @@ public class AuthApi internal constructor(private val transport: Transport) {
 
     public suspend fun signOut() {
         try {
-            transport.call<JsonObject?>("POST", "/api/auth/sign-out", JsonObject(emptyMap()))
+            // Better Auth returns its own JSON shape, not the Flarebase envelope.
+            transport.rawRequest("POST", "/api/auth/sign-out", JsonObject(emptyMap()))
         } finally {
             transport.token = null
         }

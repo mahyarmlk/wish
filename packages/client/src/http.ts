@@ -99,7 +99,13 @@ export class HttpTransport {
   raw(method: string, path: string, body?: BodyInit, headers: Record<string, string> = {}): Promise<Response> {
     return this.fetchImpl(`${this.baseUrl}${path}`, {
       method,
-      headers: { ...this.authHeaders(), ...headers },
+      headers: {
+        // Better Auth CSRF requires Origin on cookie/auth POSTs; browsers send it
+        // automatically, Node/RN/native clients do not.
+        origin: this.baseUrl,
+        ...this.authHeaders(),
+        ...headers,
+      },
       body,
     });
   }

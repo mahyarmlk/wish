@@ -119,7 +119,7 @@ export const summarize = action({
     if (!note || note.ownerId !== auth.user.id) {
       throw new FlarebaseError("NOT_FOUND", "Note not found");
     }
-    const result = await ctx.ai.run("@cf/meta/llama-3.1-8b-instruct", {
+    const result = await ctx.ai.run("@cf/meta/llama-3.1-8b-instruct-fast", {
       messages: [
         { role: "system", content: "Summarize the note in one short sentence." },
         { role: "user", content: `${note.title}\n\n${note.body}` },

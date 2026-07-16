@@ -15,12 +15,12 @@ const client = createClient<App>({
 });
 
 // --- auth -------------------------------------------------------------------
-const { user } = await client.auth.signUp({
-  email: "ada@example.com",
-  password: "correct-horse-battery-staple",
-  name: "Ada",
-});
-console.log("[demo] signed up:", user.email);
+const email = "ada@example.com";
+const password = "correct-horse-battery-staple";
+const { user } = await client.auth.signUp({ email, password, name: "Ada" }).catch(() =>
+  client.auth.signIn({ email, password }),
+);
+console.log("[demo] signed in:", user.email);
 
 // --- actions: fully typed inputs AND outputs --------------------------------
 const note = await client.actions.notes.create({
