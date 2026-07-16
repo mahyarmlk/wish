@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+*.tsbuildinfo
+coverage/
+
+# Env / secrets
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+
+# Cloudflare
+.wrangler/
+
+# Drizzle
+drizzle/migrations/meta/_journal.json.lock
+
+# Kotlin / Gradle
+sdks/kotlin/build/
+sdks/kotlin/.gradle/
+sdks/kotlin/local.properties
+sdks/kotlin/.idea/
+*.iml
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

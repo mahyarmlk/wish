@@ -1,0 +1,32 @@
+{
+  "name": "@flarebase/core",
+  "version": "0.1.0",
+  "description": "Flarebase core: type-safe app, schema, action, job and workflow definitions.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.4.0"
+  },
+  "peerDependencies": {
+    "drizzle-orm": "^0.44.0 || ^0.45.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260706.1",
+    "drizzle-orm": "^0.45.2",
+    "typescript": "^5.8.2"
+  }
+}

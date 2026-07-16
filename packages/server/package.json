@@ -1,0 +1,32 @@
+{
+  "name": "@flarebase/server",
+  "version": "0.1.0",
+  "description": "Flarebase server runtime for Cloudflare Workers (actions, auth, CRUD, storage, realtime, jobs, workflows, cron).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@flarebase/core": "workspace:*",
+    "better-auth": "^1.6.14",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.7.0",
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260706.1",
+    "typescript": "^5.8.2"
+  }
+}

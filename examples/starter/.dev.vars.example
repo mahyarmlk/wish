@@ -1,0 +1,4 @@
+# Copy to .dev.vars and fill in. For production use `wrangler secret put`.
+# Generate a strong secret: openssl rand -base64 32
+BETTER_AUTH_SECRET=change-me-to-a-long-random-string
+APP_URL=http://localhost:8787

@@ -1,0 +1,1704 @@
+{
+  "version": 1,
+  "generatedAt": "2026-07-16T22:31:25.379Z",
+  "actions": [
+    {
+      "name": "notes.create",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "string"
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes.get",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes.list",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "limit",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "offset",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "array",
+        "of": {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "id",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "ownerId",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "title",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "body",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "isPublic",
+              "type": {
+                "kind": "boolean"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "createdAt",
+              "type": {
+                "kind": "date"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "updatedAt",
+              "type": {
+                "kind": "date"
+              },
+              "optional": false,
+              "nullable": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "notes.remove",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "deleted",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes.shareByEmail",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "noteId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "toEmail",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "queued",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes.summarize",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "noteId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "output": null
+    },
+    {
+      "name": "notes.update",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "boolean"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "files.list",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "limit",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "array",
+        "of": {
+          "kind": "object",
+          "fields": [
+            {
+              "name": "id",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "ownerId",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "key",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "contentType",
+              "type": {
+                "kind": "string"
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "size",
+              "type": {
+                "kind": "number",
+                "integer": true
+              },
+              "optional": false,
+              "nullable": false
+            },
+            {
+              "name": "createdAt",
+              "type": {
+                "kind": "date"
+              },
+              "optional": false,
+              "nullable": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "files.register",
+      "auth": "required",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "key",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "contentType",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "size",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "output": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "key",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "contentType",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "size",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "name": "user",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "email",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "emailVerified",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "image",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "name",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "email",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "emailVerified",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "boolean"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "image",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "session",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "expiresAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "token",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ipAddress",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "userAgent",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "expiresAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "token",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ipAddress",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "userAgent",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "account",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "accountId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "providerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "accessToken",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "refreshToken",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "idToken",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "accessTokenExpiresAt",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "refreshTokenExpiresAt",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "scope",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "password",
+            "type": {
+              "kind": "nullable",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": false,
+            "nullable": true
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "accountId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "providerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "accessToken",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "refreshToken",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "idToken",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "accessTokenExpiresAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "date"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "refreshTokenExpiresAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "date"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "scope",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "password",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "nullable",
+                "of": {
+                  "kind": "string"
+                }
+              }
+            },
+            "optional": true,
+            "nullable": true
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "verification",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "identifier",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "expiresAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "identifier",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "value",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "expiresAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "boolean"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "title",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "body",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "string"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "isPublic",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "boolean"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          },
+          {
+            "name": "updatedAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "files",
+      "row": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "key",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "contentType",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "size",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "date"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      },
+      "insert": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "ownerId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "key",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "contentType",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "size",
+            "type": {
+              "kind": "number",
+              "integer": true
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "createdAt",
+            "type": {
+              "kind": "optional",
+              "of": {
+                "kind": "date"
+              }
+            },
+            "optional": true,
+            "nullable": false
+          }
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "name": "email.welcome",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "email",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "email.noteShared",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "noteId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "toEmail",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "fromUserId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "notes.dailyDigest",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    }
+  ],
+  "workflows": [
+    {
+      "name": "user.onboarding",
+      "input": {
+        "kind": "object",
+        "fields": [
+          {
+            "name": "userId",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          },
+          {
+            "name": "email",
+            "type": {
+              "kind": "string"
+            },
+            "optional": false,
+            "nullable": false
+          }
+        ]
+      }
+    }
+  ]
+}

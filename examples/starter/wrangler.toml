@@ -1,0 +1,65 @@
+#:schema node_modules/wrangler/config-schema.json
+name = "flarebase-starter"
+main = "src/worker.ts"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+
+# --- D1 (SQLite) -------------------------------------------------------------
+# Create with:  npx wrangler d1 create flarebase   -> paste database_id below.
+# Migrations:   pnpm db:generate && pnpm db:migrate
+[[d1_databases]]
+binding = "DB"
+database_name = "flarebase"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle/migrations"
+
+# --- KV ----------------------------------------------------------------------
+# Create with:  npx wrangler kv namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "00000000000000000000000000000000"
+
+# --- R2 ----------------------------------------------------------------------
+# Create with:  npx wrangler r2 bucket create flarebase-files
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "flarebase-files"
+
+# --- Workers AI --------------------------------------------------------------
+[ai]
+binding = "AI"
+
+# --- Queues ------------------------------------------------------------------
+# Create with:  npx wrangler queues create flarebase-jobs
+[[queues.producers]]
+binding = "JOBS"
+queue = "flarebase-jobs"
+
+[[queues.consumers]]
+queue = "flarebase-jobs"
+max_batch_size = 10
+max_retries = 3
+
+# --- Workflows ---------------------------------------------------------------
+[[workflows]]
+binding = "WORKFLOWS"
+name = "flarebase-workflows"
+class_name = "FlarebaseWorkflows"
+
+# --- Durable Objects ---------------------------------------------------------
+[[durable_objects.bindings]]
+name = "REALTIME"
+class_name = "RealtimeGateway"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RealtimeGateway"]
+
+# --- Cron triggers -------------------------------------------------------------
+# Keys of defineCrons() must match these expressions.
+[triggers]
+crons = ["0 9 * * *"]
+
+# --- Vars --------------------------------------------------------------------
+[vars]
+ENVIRONMENT = "development"

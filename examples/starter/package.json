@@ -1,0 +1,34 @@
+{
+  "name": "@flarebase/starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "wrangler types",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply flarebase --local",
+    "db:migrate:remote": "wrangler d1 migrations apply flarebase --remote",
+    "db:studio": "drizzle-kit studio",
+    "codegen:kotlin": "flarebase codegen --lang kotlin --app src/app.ts --out ../../sdks/kotlin/src/commonMain/kotlin/dev/flarebase/generated --package dev.flarebase.generated",
+    "codegen:manifest": "flarebase codegen --lang manifest --app src/app.ts --out ./generated",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@flarebase/client": "workspace:*",
+    "@flarebase/core": "workspace:*",
+    "@flarebase/server": "workspace:*",
+    "drizzle-orm": "^0.45.2",
+    "drizzle-zod": "^0.8.2",
+    "zod": "^4.4.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260706.1",
+    "@flarebase/cli": "workspace:*",
+    "drizzle-kit": "^0.31.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.0.0",
+    "@types/node": "^22.10.0"
+  }
+}

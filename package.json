@@ -1,0 +1,33 @@
+{
+  "name": "flarebase",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter \"@flarebase/*\" build",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r exec rm -rf dist",
+    "dev": "pnpm --filter @flarebase/starter dev",
+    "deploy": "pnpm --filter @flarebase/starter deploy",
+    "codegen:kotlin": "pnpm --filter @flarebase/starter codegen:kotlin"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  },
+  "keywords": [
+    "baas",
+    "backend-as-a-service",
+    "cloudflare-workers",
+    "durable-objects",
+    "d1",
+    "drizzle",
+    "better-auth",
+    "typescript",
+    "kotlin",
+    "edge"
+  ],
+  "license": "MIT"
+}
