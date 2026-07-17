@@ -1,3 +1,5 @@
 packages:
   - "packages/*"
-  - "examples/*"
+  - "examples/starter"
+  - "examples/web-starter"
+  - "examples/web-starter/apps/*"

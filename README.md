@@ -172,12 +172,25 @@ packages/
   codegen   zod v4 → IR walker, Kotlin emitter, Swift emitter (experimental)
   cli       flarebase init / dev / deploy / db / codegen
 examples/
-  starter   notes app using every binding; src/client-demo.ts shows the TS client
+  starter       notes Worker using every binding; src/client-demo.ts shows the TS client
+  web-starter   Turborepo playground: Flarebase API + TanStack Start feature tour
 sdks/
   kotlin    KMP runtime + the generated client for the starter app
 docs/
   architecture.md · cloudflare.md · roadmap.md
 ```
+
+### Web starter (Turborepo)
+
+```bash
+pnpm install
+pnpm setup:web
+pnpm dev:web
+```
+
+Opens a feature playground with **SSR** TanStack Start + Better Auth cookies
+(`tanstackStartCookies`), talking to the Flarebase Worker. See
+[`examples/web-starter/README.md`](examples/web-starter/README.md).
 
 ## Design guarantees
 

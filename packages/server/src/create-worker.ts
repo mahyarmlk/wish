@@ -1,7 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type { AnyAppDef, AuthSession } from "@flarebase/core";
-import { getAuthInstance, resolveSession, type AuthEnv } from "./auth";
+import { getAuthInstance, resolveSession, type AuthEnv, type AuthRuntimeOptions } from "./auth";
 import { jsonOk } from "./http";
 import { registerActionRoutes } from "./routes/actions";
 import { registerCrudRoutes } from "./routes/crud";
@@ -11,39 +11,48 @@ import { handleQueue } from "./queue";
 import { handleScheduled } from "./scheduled";
 import { createWorkflowClass } from "./workflows";
 
+export interface CreateWorkerOptions {
+  /**
+   * Better Auth runtime config. Pass any Better Auth plugin here, e.g.:
+   *
+   * ```ts
+   * import { magicLink, twoFactor, organization } from "better-auth/plugins";
+   *
+   * createWorker(app, {
+   *   auth: {
+   *     plugins: [magicLink({...}), twoFactor(), organization()],
+   *     options: { socialProviders: { github: {...} } },
+   *   },
+   * });
+   * ```
+   */
+  auth?: AuthRuntimeOptions;
+}
+
 export interface FlarebaseWorker<Env> {
   fetch: (request: Request, env: Env, ctx: ExecutionContext) => Promise<Response>;
   queue: (batch: MessageBatch, env: Env, ctx: ExecutionContext) => Promise<void>;
   scheduled: (event: ScheduledEvent, env: Env, ctx: ExecutionContext) => void;
-  /** Export from your worker entry (matches wrangler.toml `new_sqlite_classes`). */
   RealtimeGateway: typeof RealtimeGateway;
-  /** Export from your worker entry (matches wrangler.toml `class_name`). */
   FlarebaseWorkflows: ReturnType<typeof createWorkflowClass>;
 }
 
 /**
- * Turn an app definition into a Cloudflare Worker with all entrypoints wired:
- *
- * ```ts
- * // worker.ts
- * import { createWorker } from "@flarebase/server";
- * import { app } from "./app";
- * import type { Env } from "./env";
- *
- * const w = createWorker<Env>(app);
- * export default { fetch: w.fetch, queue: w.queue, scheduled: w.scheduled };
- * export const RealtimeGateway = w.RealtimeGateway;
- * export const FlarebaseWorkflows = w.FlarebaseWorkflows;
- * ```
+ * Turn an app definition into a Cloudflare Worker with all entrypoints wired.
  */
-export function createWorker<Env = Record<string, unknown>>(app: AnyAppDef): FlarebaseWorker<Env> {
+export function createWorker<Env = Record<string, unknown>>(
+  app: AnyAppDef,
+  options: CreateWorkerOptions = {},
+): FlarebaseWorker<Env> {
   const hono = new Hono();
+  const authRuntime = options.auth ?? {};
 
   hono.use(
     "*",
     cors({
       origin: (origin) => origin ?? "*",
       allowHeaders: ["Content-Type", "Authorization"],
+      exposeHeaders: ["set-auth-token"],
       allowMethods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
       credentials: true,
       maxAge: 86400,
@@ -53,18 +62,15 @@ export function createWorker<Env = Record<string, unknown>>(app: AnyAppDef): Fla
   const getSession = async (headers: Headers, env: unknown): Promise<AuthSession | null> => {
     const proto = headers.get("x-forwarded-proto") ?? "https";
     const host = headers.get("host") ?? "localhost";
-    const auth = getAuthInstance(app, env as AuthEnv, `${proto}://${host}`);
+    const auth = getAuthInstance(app, env as AuthEnv, `${proto}://${host}`, authRuntime);
     return resolveSession(auth, headers);
   };
 
   hono.get("/health", () => jsonOk({ status: "ok", service: "flarebase" }));
 
-  // Better-Auth handles everything under /api/auth/* (sign-up, sign-in,
-  // session, sign-out, OAuth callbacks, ...). The bearer plugin makes these
-  // endpoints work for non-cookie clients (Kotlin/Swift) too.
   hono.on(["GET", "POST"], "/api/auth/*", async (c) => {
     const origin = new URL(c.req.url).origin;
-    const auth = getAuthInstance(app, c.env as AuthEnv, origin);
+    const auth = getAuthInstance(app, c.env as AuthEnv, origin, authRuntime);
     return auth.handler(c.req.raw);
   });
 

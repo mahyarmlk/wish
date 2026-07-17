@@ -1,4 +1,4 @@
-import { betterAuth } from "better-auth";
+import { betterAuth, type BetterAuthOptions, type BetterAuthPlugin } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { bearer } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/d1";
@@ -9,6 +9,29 @@ export interface AuthEnv {
   DB: D1Database;
   BETTER_AUTH_SECRET?: string;
   APP_URL?: string;
+  /** Comma-separated list of extra browser origins allowed to call auth. */
+  TRUSTED_ORIGINS?: string;
+}
+
+/**
+ * Runtime auth overrides passed to `createWorker(app, { auth })`.
+ * Use this to attach any Better Auth plugin (2FA, organization, magic link, …)
+ * or merge additional `betterAuth()` options. `database` / `baseURL` stay owned
+ * by Flarebase so D1 + Worker routing stay consistent.
+ */
+export interface AuthRuntimeOptions {
+  /**
+   * Extra Better Auth plugins. Appended after Flarebase defaults
+   * (bearer, unless `bearer: false`).
+   */
+  plugins?: BetterAuthPlugin[];
+  /**
+   * Merged into `betterAuth({...})`. Cannot override `database` or `baseURL`
+   * (those are derived from the Worker env / request).
+   */
+  options?: Omit<BetterAuthOptions, "database" | "baseURL">;
+  /** Include the bearer plugin for native SDKs. Default: true. */
+  bearer?: boolean;
 }
 
 /**
@@ -31,52 +54,81 @@ export interface AuthInstance {
   };
 }
 
-/**
- * Better-Auth instances are expensive to build; cache one per (env, origin).
- * The Worker isolate reuses them across requests.
- */
 const authCache = new WeakMap<object, Map<string, AuthInstance>>();
 
-export function getAuthInstance(app: AnyAppDef, env: AuthEnv, origin: string): AuthInstance {
+function splitOrigins(value: string | undefined): string[] {
+  if (!value) return [];
+  return value
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export function getAuthInstance(
+  app: AnyAppDef,
+  env: AuthEnv,
+  origin: string,
+  runtime: AuthRuntimeOptions = {},
+): AuthInstance {
   let byOrigin = authCache.get(env as object);
   if (!byOrigin) {
     byOrigin = new Map();
     authCache.set(env as object, byOrigin);
   }
+
   const baseURL = env.APP_URL ?? origin;
-  const cached = byOrigin.get(baseURL);
+  const trustedOrigins = [
+    baseURL,
+    origin,
+    ...(app.auth?.trustedOrigins ?? []),
+    ...splitOrigins(env.TRUSTED_ORIGINS),
+    ...((runtime.options?.trustedOrigins as string[] | undefined) ?? []),
+  ];
+
+  const useBearer = runtime.bearer ?? app.auth?.bearer !== false;
+  const plugins: BetterAuthPlugin[] = [
+    ...(useBearer ? [bearer()] : []),
+    ...(runtime.plugins ?? []),
+    ...((runtime.options?.plugins as BetterAuthPlugin[] | undefined) ?? []),
+  ];
+
+  const cacheKey = JSON.stringify({
+    baseURL,
+    trustedOrigins: [...new Set(trustedOrigins)].sort(),
+    bearer: useBearer,
+    pluginCount: plugins.length,
+    optionKeys: Object.keys(runtime.options ?? {}).sort(),
+  });
+  const cached = byOrigin.get(cacheKey);
   if (cached) return cached;
 
   const db = drizzle(env.DB, { schema: app.schema.tables });
+  const userOptions = runtime.options ?? {};
+  const {
+    plugins: _ignorePlugins,
+    trustedOrigins: _ignoreOrigins,
+    emailAndPassword: userEmailAndPassword,
+    secret: userSecret,
+    ...restOptions
+  } = userOptions;
+
   const auth = betterAuth({
-    secret: env.BETTER_AUTH_SECRET,
+    ...restOptions,
+    secret: userSecret ?? env.BETTER_AUTH_SECRET,
     baseURL,
-    trustedOrigins: [baseURL],
+    trustedOrigins: [...new Set(trustedOrigins)],
     database: drizzleAdapter(db, { provider: "sqlite" }),
-    emailAndPassword: { enabled: app.auth?.emailAndPassword !== false },
-    plugins: [
-      // Bearer tokens for native/mobile clients (Kotlin, Swift); cookies keep
-      // working for browsers at the same time.
-      bearer(),
-      // --- enable more providers as needed ---------------------------------
-      // magicLink({ sendMagicLink: async ({ email, url }) => { ... } }),
-      // anonymous(),
-    ],
-    // socialProviders: {
-    //   github: { clientId: env.GITHUB_CLIENT_ID!, clientSecret: env.GITHUB_CLIENT_SECRET! },
-    //   google: { clientId: env.GOOGLE_CLIENT_ID!, clientSecret: env.GOOGLE_CLIENT_SECRET! },
-    // },
+    emailAndPassword: userEmailAndPassword ?? {
+      enabled: app.auth?.emailAndPassword !== false,
+    },
+    plugins,
   });
+
   const instance = auth as unknown as AuthInstance;
-  byOrigin.set(baseURL, instance);
+  byOrigin.set(cacheKey, instance);
   return instance;
 }
 
-/**
- * Resolve the session for a request. The bearer plugin makes Better-Auth read
- * `Authorization: Bearer <token>` in addition to cookies, so the same code path
- * serves browsers, the TS client and the Kotlin/Swift SDKs.
- */
 export async function resolveSession(
   auth: AuthInstance,
   headers: Headers,

@@ -58,6 +58,22 @@ export function defineCrons<Ctx>() {
 export interface AppAuthConfig {
   /** Email + password sign-in (Better-Auth). Default: true. */
   emailAndPassword?: boolean;
+  /**
+   * Extra browser origins allowed to call `/api/auth/*` (e.g. your TanStack
+   * Start app on `http://localhost:3000`). The API's own `APP_URL` / request
+   * origin is always trusted. You can also set `TRUSTED_ORIGINS` (comma-separated)
+   * on the Worker env.
+   */
+  trustedOrigins?: string[];
+  /**
+   * Include Better Auth's `bearer()` plugin (default: true). Keep enabled for
+   * Kotlin/Swift/native clients. Web apps that use cookie sessions can still
+   * send the session token as `Authorization: Bearer` when calling the API.
+   *
+   * Attach additional Better Auth plugins via `createWorker(app, { auth: { plugins } })`
+   * in `worker.ts` (not here — app definition modules stay free of server imports).
+   */
+  bearer?: boolean;
 }
 
 export interface AppStorageConfig {
