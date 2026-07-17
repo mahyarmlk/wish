@@ -64,9 +64,22 @@ client sees exactly what the runtime sends):
 
 ## 3. Auth
 
-Better-Auth with the Drizzle adapter over D1. The `bearer()` plugin is always
-enabled: browsers may use cookies, but every client (TS/Kotlin/Swift) uses
-`Authorization: Bearer <token>`, which keeps the native SDKs trivial.
+Better-Auth with the Drizzle adapter over D1. The `bearer()` plugin is enabled
+by default (native SDKs). **Any Better Auth plugin** can be attached from
+`worker.ts`:
+
+```ts
+createWorker(app, {
+  auth: {
+    plugins: [/* magicLink, twoFactor, organization, … */],
+    options: { socialProviders: { /* … */ } },
+  },
+});
+```
+
+Web apps (see `examples/web-starter`) should use Better Auth’s TanStack Start
+integration (`tanstackStartCookies` + `/api/auth/$`) with cookie sessions, then
+pass `session.token` as Bearer when calling the Worker from another origin.
 
 - Session resolution happens once per request and is cached per isolate;
   the Better-Auth instance itself is cached per (env, origin).

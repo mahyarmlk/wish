@@ -1,0 +1,9 @@
+node_modules
+.turbo
+.wrangler
+.dev.vars
+dist
+.output
+.vinxi
+*.local
+.DS_Store

@@ -1,0 +1,21 @@
+{
+  "name": "@flarebase/web-starter",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bootstrap": "node ./scripts/setup.mjs",
+    "dev": "turbo run dev --filter=@flarebase/web-api --filter=@flarebase/web",
+    "dev:api": "turbo run dev --filter=@flarebase/web-api",
+    "dev:app": "turbo run dev --filter=@flarebase/web",
+    "build": "turbo run build --filter=@flarebase/web-api --filter=@flarebase/web",
+    "typecheck": "turbo run typecheck --filter=@flarebase/web-api --filter=@flarebase/web",
+    "db:generate": "turbo run db:generate --filter=@flarebase/web-api",
+    "db:migrate": "turbo run db:migrate --filter=@flarebase/web-api",
+    "deploy:api": "turbo run deploy --filter=@flarebase/web-api",
+    "deploy:web": "turbo run deploy --filter=@flarebase/web"
+  },
+  "devDependencies": {
+    "turbo": "^2.10.5",
+    "typescript": "^5.8.2"
+  }
+}

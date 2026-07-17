@@ -1,0 +1,7 @@
+# Copy to .dev.vars and fill in. For production use `wrangler secret put`.
+# Generate a strong secret: openssl rand -base64 32
+BETTER_AUTH_SECRET=change-me-to-a-long-random-string
+APP_URL=http://localhost:8787
+# Extra browser origins for Better-Auth (comma-separated). localhost:3000 is
+# also listed in app.ts auth.trustedOrigins for the TanStack Start app.
+TRUSTED_ORIGINS=http://localhost:3000

@@ -1,7 +1,7 @@
 import { serialize } from "@flarebase/core";
 import { FlarebaseClientError } from "./errors";
 
-/** Pluggable token persistence. Default: in-memory. Browser apps usually pass localStorage. */
+/** Pluggable token persistence. Default: in-memory. Prefer cookies + Better Auth for web apps. */
 export interface TokenStore {
   get(): string | null;
   set(token: string | null): void;
@@ -17,7 +17,7 @@ export function memoryTokenStore(initial: string | null = null): TokenStore {
   };
 }
 
-/** localStorage-backed token store for browsers. */
+/** localStorage-backed token store — useful for native/mobile shells, not first-class web auth. */
 export function localStorageTokenStore(key = "flarebase.token"): TokenStore {
   return {
     get: () => globalThis.localStorage?.getItem(key) ?? null,
@@ -38,17 +38,21 @@ export class HttpTransport {
   readonly baseUrl: string;
   private readonly tokenStore: TokenStore;
   private readonly fetchImpl: typeof fetch;
+  private readonly credentials: RequestCredentials;
   private readonly onTokenChange?: (token: string | null) => void;
 
   constructor(init: {
     baseUrl: string;
     tokenStore: TokenStore;
     fetchImpl?: typeof fetch;
+    /** Defaults to `"omit"`. Use `"include"` when calling same-site cookie sessions. */
+    credentials?: RequestCredentials;
     onTokenChange?: (token: string | null) => void;
   }) {
     this.baseUrl = init.baseUrl.replace(/\/+$/, "");
     this.tokenStore = init.tokenStore;
-    this.fetchImpl = init.fetchImpl ?? fetch;
+    this.fetchImpl = init.fetchImpl ?? fetch.bind(globalThis);
+    this.credentials = init.credentials ?? "omit";
     this.onTokenChange = init.onTokenChange;
   }
 
@@ -61,7 +65,6 @@ export class HttpTransport {
     this.onTokenChange?.(token);
   }
 
-  /** WebSocket base URL derived from the HTTP base URL. */
   get wsBaseUrl(): string {
     return this.baseUrl.replace(/^http/, "ws");
   }
@@ -71,7 +74,6 @@ export class HttpTransport {
     return token ? { authorization: `Bearer ${token}` } : {};
   }
 
-  /** Call an envelope endpoint and unwrap `data` (throws FlarebaseClientError otherwise). */
   async call<T>(method: string, path: string, body?: unknown): Promise<T> {
     const res = await this.raw(method, path, body === undefined ? undefined : JSON.stringify(serialize(body)), {
       "content-type": "application/json",
@@ -95,13 +97,11 @@ export class HttpTransport {
     return envelope.data as T;
   }
 
-  /** Raw request with auth headers attached; caller handles the response. */
   raw(method: string, path: string, body?: BodyInit, headers: Record<string, string> = {}): Promise<Response> {
     return this.fetchImpl(`${this.baseUrl}${path}`, {
       method,
+      credentials: this.credentials,
       headers: {
-        // Better Auth CSRF requires Origin on cookie/auth POSTs; browsers send it
-        // automatically, Node/RN/native clients do not.
         origin: this.baseUrl,
         ...this.authHeaders(),
         ...headers,

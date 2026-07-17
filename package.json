@@ -7,14 +7,27 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "pnpm -r --filter \"@flarebase/*\" build",
-    "typecheck": "pnpm -r typecheck",
-    "clean": "pnpm -r exec rm -rf dist",
+    "build": "turbo run build --filter=\"./packages/*\"",
+    "typecheck": "turbo run typecheck",
+    "clean": "pnpm -r exec rm -rf dist .turbo",
+
     "dev": "pnpm --filter @flarebase/starter dev",
     "deploy": "pnpm --filter @flarebase/starter deploy",
-    "codegen:kotlin": "pnpm --filter @flarebase/starter codegen:kotlin"
+    "codegen:kotlin": "pnpm --filter @flarebase/starter codegen:kotlin",
+
+    "dev:web": "turbo run dev --filter=@flarebase/web-api --filter=@flarebase/web",
+    "dev:web:api": "turbo run dev --filter=@flarebase/web-api",
+    "dev:web:app": "turbo run dev --filter=@flarebase/web",
+    "build:web": "turbo run build --filter=@flarebase/web-api --filter=@flarebase/web",
+    "typecheck:web": "turbo run typecheck --filter=@flarebase/web-api --filter=@flarebase/web",
+    "db:migrate:web": "turbo run db:migrate --filter=@flarebase/web-api",
+    "db:generate:web": "turbo run db:generate --filter=@flarebase/web-api",
+    "setup:web": "node examples/web-starter/scripts/setup.mjs",
+    "deploy:web:api": "turbo run deploy --filter=@flarebase/web-api",
+    "deploy:web:app": "turbo run deploy --filter=@flarebase/web"
   },
   "devDependencies": {
+    "turbo": "^2.10.5",
     "typescript": "^5.8.2"
   },
   "keywords": [

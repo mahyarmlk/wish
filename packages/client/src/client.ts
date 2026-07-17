@@ -7,14 +7,19 @@ import type { ActionClient, ClientApp, DbClient } from "./types";
 export interface ClientOptions {
   /** Base URL of your deployed worker, e.g. "http://localhost:8787". */
   url: string;
-  /** Initial session token (usually loaded from storage). */
+  /**
+   * Session token for `Authorization: Bearer` (native SDKs, or the token from
+   * `auth.api.getSession()` / Better Auth cookie session when calling a separate API origin).
+   */
   token?: string | null;
-  /** Custom token persistence (default: in-memory; browsers: localStorageTokenStore()). */
+  /** Custom token persistence (default: in-memory). */
   tokenStore?: TokenStore;
   /** Observe token changes to persist them yourself. */
   onTokenChange?: (token: string | null) => void;
   /** Custom fetch implementation (React Native, tests, ...). */
   fetch?: typeof fetch;
+  /** Passed to fetch. Use `"include"` for same-site cookie sessions. Default `"omit"`. */
+  credentials?: RequestCredentials;
 }
 
 export interface FlarebaseClient<A extends ClientApp> {
@@ -46,6 +51,7 @@ export function createClient<A extends ClientApp>(options: ClientOptions): Flare
     baseUrl: options.url,
     tokenStore: options.tokenStore ?? memoryTokenStore(options.token ?? null),
     fetchImpl: options.fetch,
+    credentials: options.credentials,
     onTokenChange: options.onTokenChange,
   });
 
